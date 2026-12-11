@@ -37,3 +37,4 @@ Fork of the [Anix](https://cs.uwaterloo.ca/~s4kamali/paperfiles/kamali-sp25.pdf)
 
 ## Results
 The logs of runs used for our throughput results can be found at the top level of this repository in a file called “All Experiments Final.txt”
+Connection establishment logs can be found in `connection_establishment.csv`

@@ -11,13 +11,13 @@ import javax.crypto.spec.SecretKeySpec;
 
 // Resolvable private UUID based on BLE IRK
 public final class ResolvableUuid {
-    private static final int PRAND_BYTES = 3;
-    private static final int HASH_BYTES = 13;
+    private static final int PRAND_BYTES = 8;
+    private static final int HASH_BYTES = 8;
     private static final SecureRandom RNG = new SecureRandom();
 
     private ResolvableUuid() { }
     // gen prand and UUID
-    // Layout 3 byte prand with 13 byte hash
+    // Layout 8 byte prand with 8 byte hash
     public static UUID generate(byte[] irk) throws Exception {
         byte[] prand = new byte[PRAND_BYTES];
         RNG.nextBytes(prand);
@@ -40,7 +40,7 @@ public final class ResolvableUuid {
         }
     }
 
-    // I truncate to 108 bits because we have the space in the uuid
+    // I truncate to 64 bits so prand and hash each get half the uuid
     // ah(irk and prand) = AES(irk, padding and concat prand)
     private static byte[] ah(byte[] irk, byte[] prand) throws Exception {
         byte[] block = new byte[16];
